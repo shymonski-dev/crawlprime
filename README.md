@@ -152,7 +152,7 @@ The REST API (`api.py`) reads all six connection variables at startup via `os.ge
 
 ## crawl4ai 0.8.x API
 
-CrawlPrime requires `crawl4ai>=0.8.0`. The 0.8.x release changed the
+The current package manifest requires `crawl4ai>=0.8.0,<0.9.0`. The 0.8.x release changed the
 `AsyncWebCrawler` constructor — the `BrowserConfig` object must be passed
 as `config=`, not `browser_config=`:
 
@@ -162,6 +162,16 @@ from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig
 async with AsyncWebCrawler(config=BrowserConfig(headless=True)) as crawler:
     result = await crawler.arun(url=url, config=CrawlerRunConfig())
 ```
+
+## Current compatibility
+
+Main uses the Crawl4AI 0.8 series and installs ContextPrime from GitHub.
+In the 18 December 2026 maintenance review, clean installs with an exact
+ContextPrime commit passed dependency checks and three processing tests on
+Crawl4AI 0.8.9, after correcting the test imports. The same checks passed on
+the separate 0.9.6 candidate with compatible Playwright dependencies. Neither
+an end-to-end browser crawl nor service-backed ingestion and retrieval was
+verified in that review. The 0.9.6 candidate is not the current release.
 
 ## Testing
 
